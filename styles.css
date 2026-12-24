@@ -253,6 +253,35 @@ p {
   font-size: 0.88rem;
 }
 
+.interests {
+  padding: 36px 0 34px;
+  border-bottom: 1px solid var(--line);
+}
+
+.interests h2 {
+  margin: 0 0 16px;
+  color: var(--muted);
+  font-size: 0.85rem;
+  font-weight: 500;
+}
+
+.interest-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.interest-list li {
+  padding: 4px 12px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--surface);
+  font-size: 0.88rem;
+}
+
 .education {
   padding: 36px 0 38px;
   border-bottom: 1px solid var(--line);

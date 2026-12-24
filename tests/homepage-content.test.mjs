@@ -99,3 +99,14 @@ test("homepage presents ELLIS in a projects section after education", () => {
     assert.match(html, new RegExp(`data-i18n="${key}"`));
   }
 });
+
+test("homepage lists interests between the profile and education", () => {
+  const interestsIndex = html.indexOf('class="interests"');
+
+  assert.ok(interestsIndex > html.indexOf('class="profile-intro"'));
+  assert.ok(html.indexOf('class="education"') > interestsIndex);
+  assert.equal((html.match(/data-i18n="interest\d"/g) ?? []).length, 3);
+  assert.match(html, />Recursive Self-Improvement \(RSI\)</);
+  assert.match(html, />Test-time learning</);
+  assert.match(html, />Multi-agent systems</);
+});
