@@ -19,7 +19,7 @@ const pages = await Promise.all(
 
 test("every page uses the shared site chrome and assets", () => {
   for (const { path, html } of pages) {
-    assert.match(html, /<link rel="stylesheet" href="\/styles\.css">/, path);
+    assert.match(html, /<link rel="stylesheet" href="\/styles\.css\?v=20261224-interests">/, path);
     assert.match(
       html,
       /<script type="module" src="\/script\.js\?v=20261224-ellis-research"><\/script>/,

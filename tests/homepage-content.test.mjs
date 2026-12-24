@@ -100,11 +100,11 @@ test("homepage presents ELLIS in a projects section after education", () => {
   }
 });
 
-test("homepage lists interests between the profile and education", () => {
+test("homepage lists interests between education and projects", () => {
   const interestsIndex = html.indexOf('class="interests"');
 
-  assert.ok(interestsIndex > html.indexOf('class="profile-intro"'));
-  assert.ok(html.indexOf('class="education"') > interestsIndex);
+  assert.ok(interestsIndex > html.indexOf('class="education"'));
+  assert.ok(html.indexOf('class="projects"') > interestsIndex);
   assert.equal((html.match(/data-i18n="interest\d"/g) ?? []).length, 3);
   assert.match(html, />Recursive Self-Improvement \(RSI\)</);
   assert.match(html, />Test-time learning</);
