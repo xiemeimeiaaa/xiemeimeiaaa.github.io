@@ -22,7 +22,7 @@ test("every page uses the shared site chrome and assets", () => {
     assert.match(html, /<link rel="stylesheet" href="\/styles\.css">/, path);
     assert.match(
       html,
-      /<script type="module" src="\/script\.js\?v=20261029-linear-attention"><\/script>/,
+      /<script type="module" src="\/script\.js\?v=20261224-ellis-research"><\/script>/,
       path,
     );
     assert.match(
@@ -32,6 +32,15 @@ test("every page uses the shared site chrome and assets", () => {
     );
     assert.match(html, /class="site-nav"/, path);
     assert.match(html, /data-i18n-aria="primaryNavAria"/, path);
+  }
+});
+
+test("only article pages offer the language switch", () => {
+  const [home, ...articles] = pages;
+
+  assert.doesNotMatch(home.html, /data-language-switch/);
+  assert.match(home.html, /<html lang="en" data-fixed-language="en">/);
+  for (const { path, html } of articles) {
     assert.match(html, /data-language-switch/, path);
   }
 });

@@ -21,7 +21,7 @@ test("Claude watermark article exposes metadata and semantic landmarks", async (
   assert.match(html, /<link rel="stylesheet" href="\/styles\.css">/);
   assert.match(
     html,
-    /<script type="module" src="\/script\.js\?v=20261029-linear-attention"><\/script>/,
+    /<script type="module" src="\/script\.js\?v=20261224-ellis-research"><\/script>/,
   );
   assert.match(html, /href="https:\/\/github\.com\/xiemeimeiaaa"/);
 });

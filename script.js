@@ -12,7 +12,17 @@ export const translations = {
       "Clear explanations of language models, AI agents, and software engineering—built from first principles.",
     profileHeading: "Hi, I'm Mei. 👋",
     profileDescription:
-      "I’m a software engineer based in Tübingen with three years of experience building production backend systems and LLM-powered applications. I’m currently building infrastructure for running and evaluating coding agents, with a focus on reproducible experiments and trustworthy evaluation results. I’m also open to software engineering opportunities in Germany.",
+      "I’m a software engineer working on self-evolving agent systems, with a focus on context management for long-horizon tasks. I built ELLIS, an open-source framework that runs on top of coding agents such as Claude Code and Codex. It archives every verified solution in a version tree and turns isolated runs into a cumulative search, so that each run builds on the experience of earlier ones. As a demonstration, Inkling 2 Mini used ELLIS to build its own inference engine in 20 hours, and the engine runs 1.49× faster than llama.cpp on its target workload. This work builds on my three years in industry, where I built production multi-agent and retrieval systems serving users at scale.",
+    projectsNav: "Projects",
+    projectsHeading: "Projects",
+    ellisTitle: "ELLIS: Evolving Learning Loop for Intelligent Systems",
+    ellisAria: "Visit the ELLIS project website",
+    ellisSummary:
+      "A self-evolving framework that helps coding agents escape local optima on long-horizon optimization tasks.",
+    ellisWebsite: "Website",
+    ellisCode: "Code",
+    ellisReport: "Technical report",
+    ellisDemo: "Inkling 2 Mini demo",
     educationHeading: "Education",
     nanjingUniversity: "Nanjing University",
     nanjingDegree: "Master’s degree",
@@ -65,7 +75,17 @@ export const translations = {
     description: "从第一性原理出发，清晰解释大语言模型、AI Agent 与软件工程。",
     profileHeading: "你好，我是 Mei。👋",
     profileDescription:
-      "我是一名现居图宾根的软件工程师，拥有三年生产级后端系统与大语言模型应用开发经验。目前，我正在构建用于运行和评估编程智能体的基础设施，重点关注实验的可复现性和评估结果的可信度。同时，我也在寻找德国的软件工程师机会。",
+      "我是一名软件工程师，研究自进化智能体系统，重点关注长程任务中的上下文管理。我构建了 ELLIS，一个运行在 Claude Code、Codex 等编程智能体之上的开源框架。它把每个经过验证的解归档到版本树中，将彼此孤立的运行组织成持续积累的搜索，让每次运行都建立在此前运行的经验之上。作为演示，Inkling 2 Mini 借助 ELLIS 用 20 小时为自己构建了推理引擎，它在目标负载上比 llama.cpp 快 1.49 倍。这些工作建立在我三年的工业界经验之上，期间我构建了服务大规模用户的生产级多智能体与检索系统。",
+    projectsNav: "项目",
+    projectsHeading: "项目",
+    ellisTitle: "ELLIS：Evolving Learning Loop for Intelligent Systems",
+    ellisAria: "访问 ELLIS 项目网站",
+    ellisSummary:
+      "一个自进化框架，帮助编程智能体在长程优化任务中跳出局部最优。",
+    ellisWebsite: "项目主页",
+    ellisCode: "代码",
+    ellisReport: "技术报告",
+    ellisDemo: "Inkling 2 Mini 演示",
     educationHeading: "教育经历",
     nanjingUniversity: "南京大学",
     nanjingDegree: "硕士学位",
@@ -159,6 +179,13 @@ function saveStoredLanguage(language) {
 }
 
 function initializeLanguageSwitching() {
+  // The homepage is English only; article pages keep the language switch.
+  const fixedLanguage = document.documentElement.dataset.fixedLanguage;
+  if (fixedLanguage) {
+    applyLanguage(document, fixedLanguage);
+    return;
+  }
+
   let activeLanguage = resolveInitialLanguage(
     readStoredLanguage(),
     window.navigator.language,

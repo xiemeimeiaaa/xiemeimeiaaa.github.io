@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-fixed-language="en">
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -10,7 +10,7 @@
     <meta name="theme-color" content="#fcfcfb">
     <title>Knowledge Library — XIE MEI / 谢媚</title>
     <link rel="stylesheet" href="/styles.css">
-    <script type="module" src="/script.js?v=20261029-linear-attention"></script>
+    <script type="module" src="/script.js?v=20261224-ellis-research"></script>
   </head>
   <body>
     <a class="skip-link" href="#articles">Skip to articles</a>
@@ -19,6 +19,7 @@
       <div class="site-shell header-inner">
         <a class="site-name" href="/" data-i18n="siteName">XIE MEI / 谢媚</a>
         <nav class="site-nav" data-i18n-aria="primaryNavAria" aria-label="Primary navigation">
+          <a href="#projects" data-i18n="projectsNav">Projects</a>
           <a href="#articles" data-i18n="articlesNav">Articles</a>
           <a
             href="https://github.com/xiemeimeiaaa"
@@ -26,14 +27,6 @@
             data-i18n-aria="githubAria"
             aria-label="Visit Xie Mei's GitHub profile"
           >GitHub</a>
-          <button
-            class="language-switch"
-            type="button"
-            data-language-switch
-            data-i18n="switchLabel"
-            data-i18n-aria="switchLabel"
-            aria-label="中文 · EN"
-          >中文 · EN</button>
         </nav>
       </div>
     </header>
@@ -51,7 +44,7 @@
         <div class="profile-content">
           <h1 class="home-title" id="page-heading" data-i18n="profileHeading">Hi, I'm Mei. 👋</h1>
           <p class="intro-copy" data-i18n="profileDescription">
-            I’m a software engineer based in Tübingen with three years of experience building production backend systems and LLM-powered applications. I’m currently building infrastructure for running and evaluating coding agents, with a focus on reproducible experiments and trustworthy evaluation results. I’m also open to software engineering opportunities in Germany.
+            I’m a software engineer working on self-evolving agent systems, with a focus on context management for long-horizon tasks. I built ELLIS, an open-source framework that runs on top of coding agents such as Claude Code and Codex. It archives every verified solution in a version tree and turns isolated runs into a cumulative search, so that each run builds on the experience of earlier ones. As a demonstration, Inkling 2 Mini used ELLIS to build its own inference engine in 20 hours, and the engine runs 1.49× faster than llama.cpp on its target workload. This work builds on my three years in industry, where I built production multi-agent and retrieval systems serving users at scale.
           </p>
           <div class="profile-links" aria-label="Social profiles">
             <a
@@ -148,6 +141,27 @@
           </a>
           <time class="education-date" data-i18n="beijingDates">Sep 2016 – Jul 2020</time>
         </div>
+      </section>
+
+      <section id="projects" class="projects" aria-labelledby="projects-heading">
+        <h2 id="projects-heading" data-i18n="projectsHeading">Projects</h2>
+        <article class="projects-entry">
+          <h3 class="post-title">
+            <a
+              href="https://ellis-x.github.io/"
+              data-i18n="ellisTitle"
+              data-i18n-aria="ellisAria"
+              aria-label="Visit the ELLIS project website"
+            >ELLIS: Evolving Learning Loop for Intelligent Systems</a>
+          </h3>
+          <p class="post-summary" data-i18n="ellisSummary">A self-evolving framework that helps coding agents escape local optima on long-horizon optimization tasks.</p>
+          <p class="projects-links">
+            <a href="https://ellis-x.github.io/" data-i18n="ellisWebsite">Website</a>
+            <a href="https://github.com/ellis-x/ELLIS" data-i18n="ellisCode">Code</a>
+            <a href="https://ellis-x.github.io/post-infraevolve.html" data-i18n="ellisReport">Technical report</a>
+            <a href="https://ellis-x.github.io/post-inkling2-engine.html" data-i18n="ellisDemo">Inkling 2 Mini demo</a>
+          </p>
+        </article>
       </section>
 
       <section id="articles" class="articles" aria-labelledby="articles-heading">

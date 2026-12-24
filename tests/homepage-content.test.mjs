@@ -37,7 +37,7 @@ test("homepage exposes Mei's profile and social destinations", () => {
   assert.match(html, /src="\/assets\/mei-profile\.png"/);
   assert.match(
     html,
-    /I’m a software engineer based in Tübingen with three years of experience building production backend systems and LLM-powered applications\./,
+    /I’m a software engineer working on self-evolving agent systems, with a focus on context management for long-horizon tasks\./,
   );
   assert.match(html, /href="https:\/\/github\.com\/xiemeimeiaaa"/);
   assert.match(
@@ -81,5 +81,21 @@ test("Claude watermark article card exposes localized copy and an accessible lab
     "article3Date",
   ]) {
     assert.match(html, new RegExp(`data-i18n(?:-aria)?="${key}"`));
+  }
+});
+
+test("homepage presents ELLIS in a projects section after education", () => {
+  const projectsIndex = html.indexOf('class="projects"');
+  const educationIndex = html.indexOf('class="education"');
+
+  assert.ok(educationIndex > html.indexOf('class="profile-intro"'));
+  assert.ok(projectsIndex > educationIndex);
+  assert.ok(html.indexOf('class="articles"') > projectsIndex);
+  assert.match(html, /href="#projects" data-i18n="projectsNav"/);
+  assert.match(html, /href="https:\/\/ellis-x\.github\.io\/"/);
+  assert.match(html, /href="https:\/\/github\.com\/ellis-x\/ELLIS"/);
+  assert.doesNotMatch(html, /research-figure|research-results/);
+  for (const key of ["ellisTitle", "ellisSummary", "ellisWebsite", "ellisCode", "ellisReport", "ellisDemo"]) {
+    assert.match(html, new RegExp(`data-i18n="${key}"`));
   }
 });
