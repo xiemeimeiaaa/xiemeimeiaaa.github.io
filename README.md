@@ -1,6 +1,6 @@
-# MEI — Knowledge Library
+# Xie Mei / 谢媚
 
-A bilingual personal homepage and article index published at
+An English-only homepage with bilingual articles published at
 <https://xiemeimeiaaa.github.io/>.
 
 The homepage currently features four long-form guides maintained in this

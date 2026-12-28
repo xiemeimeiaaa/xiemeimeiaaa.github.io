@@ -34,7 +34,11 @@ test("English and Chinese translations expose the same complete interface", () =
     "heading",
     "description",
     "profileHeading",
+    "profileOpening",
+    "profileFocus",
     "profileDescription",
+    "profileInsight",
+    "profileBackground",
     "projectsNav",
     "projectsHeading",
     "ellisTitle",
@@ -91,15 +95,31 @@ test("English and Chinese translations expose the same complete interface", () =
 
 test("English profile copy preserves the approved introduction", () => {
   assert.equal(
-    translations.en.profileDescription,
-    "I’m a software engineer working on self-evolving agent systems, with a focus on context management for long-horizon tasks. I built ELLIS, an open-source framework that runs on top of coding agents such as Claude Code and Codex. It archives every verified solution in a version tree and turns isolated runs into a cumulative search, so that each run builds on the experience of earlier ones. As a demonstration, Inkling 2 Mini used ELLIS to build its own inference engine in 20 hours, and the engine runs 1.49× faster than llama.cpp on its target workload. This work builds on my three years in industry, where I built production multi-agent and retrieval systems serving users at scale.",
+    translations.en.profileOpening + translations.en.profileFocus + translations.en.profileDescription,
+    "I’m interested in how agents can genuinely learn. For me, a sign of learning is that an experience changes how an agent approaches a problem it has never seen before.",
+  );
+  assert.equal(
+    translations.en.profileInsight,
+    "What draws me to recursive self-improvement (RSI) is the possibility that agents can improve the way they learn. I’m exploring how they can refine their strategies at test time and learn from one another in multi-agent systems.",
+  );
+  assert.equal(
+    translations.en.profileBackground,
+    "Previously, I spent three years in industry as a software engineer, building multi-agent systems and information retrieval services.",
   );
 });
 
 test("Chinese profile copy preserves the approved introduction", () => {
   assert.equal(
-    translations.zh.profileDescription,
-    "我是一名软件工程师，研究自进化智能体系统，重点关注长程任务中的上下文管理。我构建了 ELLIS，一个运行在 Claude Code、Codex 等编程智能体之上的开源框架。它把每个经过验证的解归档到版本树中，将彼此孤立的运行组织成持续积累的搜索，让每次运行都建立在此前运行的经验之上。作为演示，Inkling 2 Mini 借助 ELLIS 用 20 小时为自己构建了推理引擎，它在目标负载上比 llama.cpp 快 1.49 倍。这些工作建立在我三年的工业界经验之上，期间我构建了服务大规模用户的生产级多智能体与检索系统。",
+    translations.zh.profileOpening + translations.zh.profileFocus + translations.zh.profileDescription,
+    "我关注智能体如何真正学会学习。在我看来，判断智能体是否学到了东西，可以看过去的经验如何改变它面对全新问题时的思路。",
+  );
+  assert.equal(
+    translations.zh.profileInsight,
+    "递归自我改进（RSI）最吸引我的地方，是智能体有可能改进自己的学习方式。我正在探索智能体如何在推理过程中调整策略，以及如何在多智能体系统中相互学习。",
+  );
+  assert.equal(
+    translations.zh.profileBackground,
+    "此前，我在工业界做了三年软件工程师，开发多智能体系统和信息检索服务。",
   );
 });
 

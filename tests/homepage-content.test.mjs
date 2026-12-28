@@ -33,11 +33,12 @@ test("post list exposes localized copy and accessible labels", () => {
 });
 
 test("homepage exposes Mei's profile and social destinations", () => {
+  assert.ok(html.includes("<title>Xie Mei / 谢媚</title>"));
   assert.match(html, /class="profile-intro"/);
   assert.match(html, /src="\/assets\/mei-profile\.png"/);
   assert.match(
     html,
-    /I’m a software engineer working on self-evolving agent systems, with a focus on context management for long-horizon tasks\./,
+    /<strong data-i18n="profileFocus">genuinely learn<\/strong>/,
   );
   assert.match(html, /href="https:\/\/github\.com\/xiemeimeiaaa"/);
   assert.match(
