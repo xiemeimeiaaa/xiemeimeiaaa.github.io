@@ -37,7 +37,6 @@ test("English and Chinese translations expose the same complete interface", () =
     "profileOpening",
     "profileFocus",
     "profileDescription",
-    "profileInsight",
     "profileBackground",
     "projectsNav",
     "projectsHeading",
@@ -96,30 +95,22 @@ test("English and Chinese translations expose the same complete interface", () =
 test("English profile copy preserves the approved introduction", () => {
   assert.equal(
     translations.en.profileOpening + translations.en.profileFocus + translations.en.profileDescription,
-    "I’m interested in how agents can genuinely learn. For me, a sign of learning is that an experience changes how an agent approaches a problem it has never seen before.",
-  );
-  assert.equal(
-    translations.en.profileInsight,
-    "What draws me to recursive self-improvement (RSI) is the possibility that agents can improve the way they learn. I’m exploring how they can refine their strategies at test time and learn from one another in multi-agent systems.",
+    "I’m interested in how AI agents can genuinely learn and operate efficiently. More fundamentally, I’m fascinated by how learning and optimization interact. While optimization enables learning, learning can itself give rise to better optimization strategies. I see this interplay as a potential path toward recursive self-improvement (RSI).",
   );
   assert.equal(
     translations.en.profileBackground,
-    "Previously, I spent three years in industry as a software engineer, building multi-agent systems and information retrieval services.",
+    "Previously, I spent three years in industry working on multi-agent systems and large-scale knowledge retrieval.",
   );
 });
 
 test("Chinese profile copy preserves the approved introduction", () => {
   assert.equal(
     translations.zh.profileOpening + translations.zh.profileFocus + translations.zh.profileDescription,
-    "我关注智能体如何真正学会学习。在我看来，判断智能体是否学到了东西，可以看过去的经验如何改变它面对全新问题时的思路。",
-  );
-  assert.equal(
-    translations.zh.profileInsight,
-    "递归自我改进（RSI）最吸引我的地方，是智能体有可能改进自己的学习方式。我正在探索智能体如何在推理过程中调整策略，以及如何在多智能体系统中相互学习。",
+    "我关注 AI 智能体如何真正学会学习并高效运行。我尤其好奇学习与优化如何相互促进。优化让学习成为可能，而学习本身也能催生更好的优化策略。我认为这种相互作用可能是实现递归自我改进（RSI）的一条路径。",
   );
   assert.equal(
     translations.zh.profileBackground,
-    "此前，我在工业界做了三年软件工程师，开发多智能体系统和信息检索服务。",
+    "此前，我在工业界工作了三年，主要从事多智能体系统和大规模知识检索相关工作。",
   );
 });
 
